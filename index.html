@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jana R, UI/UX Designer</title>
+  <meta name="description" content="Portfolio of Jana R, a UI/UX and product designer based in Chennai, India.">
+  <meta property="og:title" content="Jana R, UI/UX Designer">
+  <meta property="og:description" content="Portfolio of Jana R, a UI/UX and product designer based in Chennai, India.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 20c6-14 10-14 13-4s7 10 13-4' fill='none' stroke='%23FF5A1F' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <div id="river" aria-hidden="true"><canvas></canvas></div>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#top" data-text="name"></a>
+      <nav id="menu" aria-label="Main">
+        <a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-orange btn-sm" href="#contact">Let's talk</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-stage">
+        <p class="hero-welcome" aria-hidden="true"><span class="mask"><span>Welcome!</span></span></p>
+        <h1 class="hero-name"></h1>
+      </div>
+      <p class="hero-role"></p>
+      <div class="hero-cta">
+        <a class="btn" href="#work">My work</a>
+        <a class="btn btn-outline" href="#contact">Let's talk</a>
+      </div>
+    </section>
+
+    <section class="work wrap" id="work">
+      <h2 class="reveal">My work</h2>
+      <div class="work-grid">
+        <ul class="list reveal" id="project-list"></ul>
+        <div class="work-right reveal">
+          <div class="preview" id="preview"></div>
+          <div class="preview-foot">
+            <p aria-live="polite"><strong id="p-name"></strong><span id="p-cap"></span></p>
+            <a class="btn btn-sm" id="p-link" target="_blank" rel="noopener">View</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="pin">
+        <div class="wrap">
+          <h2 class="reveal">My process</h2>
+          <p class="lede reveal" data-text="processIntro"></p>
+          <div class="process-grid">
+            <ul class="list reveal" id="step-list"></ul>
+            <div class="step-stage reveal" id="step-stage"></div>
+            <div class="laptop reveal" id="laptop">
+              <div class="laptop-lid"><div class="laptop-screen" id="screens"></div></div>
+              <div class="laptop-base"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about">
+      <div class="about-frame">
+        <h2 class="reveal" id="about-title"></h2>
+        <p class="about-sub reveal" id="about-sub"></p>
+        <div class="about-grid">
+          <div class="photo reveal"><div class="photo-in" id="photo"></div><span class="badge" id="badge"></span></div>
+          <div class="bio reveal"><div id="bio"></div><div class="logos" id="logos"></div><a class="btn" id="cv" target="_blank" rel="noopener">View my CV</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools wrap" id="tools">
+      <h2 class="reveal">Tools I use</h2>
+      <p class="lede reveal" data-text="toolsIntro"></p>
+      <div class="tools-grid">
+        <div id="tool-rows" class="reveal"></div>
+        <div class="featured reveal" id="featured"><div class="flip" aria-live="polite"><div class="big-icon"></div><p></p></div></div>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <h2 class="reveal" id="contact-title"></h2>
+          <p class="lede reveal" id="contact-text"></p>
+          <ul class="rows reveal" id="contact-rows"></ul>
+        </div>
+        <div class="chat reveal" id="chat"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <p class="foot-line reveal" id="foot-line"></p>
+      <div class="foot-col reveal"><h3>Sitemap</h3><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#contact">Contact</a></div>
+      <div class="foot-col reveal"><h3>Socials</h3><div id="socials"></div></div>
+    </div>
+    <div class="giant" id="giant"><span class="giant-text"></span></div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="mocks.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
