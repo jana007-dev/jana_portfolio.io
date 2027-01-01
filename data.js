@@ -12,8 +12,8 @@ const SITE = {
   // First screen
   intro: "I find out what a business needs, then design the web and mobile products that do the job. Right now I design software for clinics, HR teams and transport companies.",
   facts: [
-    ["Experience", "1.6 years"],
-    ["Products", "6 designed"],
+    ["Experience", "1.7 years"],
+    ["Products", "5 designed"],
     ["Now at", "Muoooum Software"],
   ],
 
@@ -155,7 +155,7 @@ const SITE = {
       { year: "2020", when: "2020 to 2024", title: "Learned how software and business work", where: "B.Tech, Computer Science and Business Systems, Knowledge Institute of Technology, Salem", text: "Half code, half business. It is why I look at both sides of a product.", work: [] },
       { year: "2024", when: "2024", title: "Turned to design", where: "Advanced Design and Technology, Buff Creative College", text: "A certification that took me from writing code to designing what people see and use.", work: [] },
       { year: "2025", when: "June to October 2025", title: "First design job", where: "Junior UX/UI Designer, Emayam Technology, Chennai", text: "I led the product design of Nexlif across website, dashboard and mobile app, and designed two more products.", work: ["Nexlif", "Focult", "PairBirds"] },
-      { year: "Now", when: "Since October 2025", title: "Designing for clinics, HR and transport", where: "Junior UX/UI Designer, Muoooum Software, Chennai", text: "I design three products and look after the Figma design system they share. I also work as a business analyst.", work: ["Viyu", "INI", "Niral"] },
+      { year: "Now", when: "Since October 2025", title: "Designing for clinics, HR and transport", where: "Junior UX/UI Designer, Muoooum Software, Chennai", text: "I design two products and look after the Figma design system they share. I also work as a business analyst.", work: ["Viyu", "INI"] },
     ],
     logos: ["Figma", "FigJam", "Photoshop", "Illustrator", "Claude", "Gemini"], // names from `tools` below
     cvUrl: "assets/Jana_R_Resume.pdf",
