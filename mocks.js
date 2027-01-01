@@ -48,7 +48,7 @@ const MOCKS = (() => {
     phone(510, 34, "#E4DDCE", `<path d="M0 130C60 110 90 170 210 140M60 40C80 160 30 220 70 330M150 40C130 140 190 230 160 330" fill="none" stroke="#fff" stroke-width="12"/><path d="M40 290C90 270 60 200 112 176S150 110 168 86" fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round"/>` +
       c(40, 290, 13, "#141414") + c(112, 176, 13, "#141414") + c(168, 86, 15, "#fff") + c(168, 86, 8, O) + r(10, 316, 190, 114, "#FFFDF9", 20) + t(28, 346, 15, "Weekend ride", "#141414", 600) + [0, 1, 2].map(i => c(38 + i * 20, 368, 11, ["#141414", O, "#A9A192"][i])).join("") + r(28, 390, 154, 28, "#141414", 14) + t(105, 409, 12, "Share location", C, 600, mid)));
 
-  /* Laptop screens, one per process step */
+  /* Laptop screens, picked by `screen` in data.js */
   const W = "#FFFDF9", K = "#141414", L = "#E4DED3";
   const note = (x, y, rot, f, a, b) => `<g transform="rotate(${rot} ${x + 65} ${y + 55})">${r(x, y, 130, 110, f, 4)}${t(x + 14, y + 34, 14, a, K, 600)}${t(x + 14, y + 54, 14, b, K, 600)}</g>`;
   const define = svg(640, 400, W, t(40, 56, 22, "What is the problem?", K, 600) + r(40, 76, 560, 2, L, 0) +
@@ -57,6 +57,13 @@ const MOCKS = (() => {
   const research = svg(640, 400, W, t(40, 56, 22, "What people told us", K, 600) + r(40, 76, 560, 2, L, 0) +
     [["Hard to find", 250, O], ["Too slow", 196, K], ["Confusing words", 150, K], ["Needs an app", 74, K]].map(([a, w, f], i) => t(40, 124 + i * 66, 14, a, "#555") + r(40, 134 + i * 66, 280, 16, "#EFE8DB", 8) + r(40, 134 + i * 66, w, 16, f, 8)).join("") +
     [0, 1, 2].map(i => r(368, 104 + i * 88, 232, 72, "#F4EEE3", 10) + c(398, 140 + i * 88, 14, i ? "#CFC7B8" : O) + r(424, 126 + i * 88, 150, 8, "#BDB5A6", 4) + r(424, 144 + i * 88, 104, 8, "#D8D0C2", 4)).join(""));
+  const ideate = svg(640, 400, W, t(40, 56, 22, "Ways to solve it", K, 600) + r(40, 76, 560, 2, L, 0) +
+    [0, 1, 2].map(i => { const x = 40 + i * 196, on = i === 1; return r(x, 104, 168, 196, on ? "#FFE9DF" : "#F4EEE3", 12) + (on ? `<rect x="${x}" y="104" width="168" height="196" rx="12" fill="none" stroke="${O}" stroke-width="3"/>` : "") +
+      [r(x + 18, 124, 132, 54, "#D9D1C3", 6) + [0, 1, 2].map(k => r(x + 18, 196 + k * 28, 132, 14, "#CFC7B8", 7)).join(""),
+       r(x + 18, 124, 60, 60, O, 8) + r(x + 90, 124, 60, 60, "#F6B99F", 8) + r(x + 18, 196, 60, 60, "#F6B99F", 8) + r(x + 90, 196, 60, 60, "#F6B99F", 8) + r(x + 18, 270, 132, 14, K, 7),
+       c(x + 84, 158, 32, "#D9D1C3") + r(x + 34, 210, 100, 12, "#CFC7B8", 6) + r(x + 18, 240, 60, 36, "#D9D1C3", 6) + r(x + 90, 240, 60, 36, "#D9D1C3", 6)][i] +
+      t(x + 84, 336, 15, ["A long list", "A simple grid", "A profile"][i], on ? K : "#6f6b65", on ? 600 : 500, mid); }).join("") +
+    r(276, 352, 88, 26, O, 13) + t(320, 370, 13, "Chosen", K, 600, mid));
   const design = svg(640, 400, "#EAE4D8", r(0, 0, 640, 36, W, 0) + c(20, 18, 6, O) + t(36, 23, 13, "Home screen", K, 600) +
     [0, 1, 2].map(i => { const x = 64 + i * 178; return r(x, 66, 156, 300, W, 18) + r(x + 14, 84, 70, 10, K, 5) + r(x + 14, 108, 128, [96, 52, 130][i], i === 1 ? O : "#D9D1C3", 10) + r(x + 14, [218, 174, 252][i], 128, 8, "#BDB5A6", 4) + r(x + 14, [234, 190, 268][i], 88, 8, "#D8D0C2", 4) + r(x + 14, 322, 128, 28, i === 1 ? K : L, 14); }).join("") +
     `<rect x="236" y="60" width="168" height="312" rx="4" fill="none" stroke="${O}" stroke-width="2"/>` + [[236, 60], [404, 60], [236, 372], [404, 372]].map(([x, y]) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" fill="${W}" stroke="${O}" stroke-width="2"/>`).join(""));
@@ -67,5 +74,5 @@ const MOCKS = (() => {
     r(0, 344, 640, 56, "#242424", 0) + c(32, 372, 6, "#2FB968") + t(48, 377, 14, "Build finished. Live.", C));
 
   const portrait = `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Placeholder portrait"><path d="M36 500c4-104 62-150 122-164v-50h84v50c60 14 118 60 122 164Z" fill="#6F6C68"/><path d="M158 306c26 26 58 26 84 0v36c-24 30-60 30-84 0Z" fill="#85817C"/><ellipse cx="200" cy="212" rx="76" ry="94" fill="#A39F99"/><path d="M118 214c-12-84 28-124 84-124s94 42 80 124c-8-44-26-66-60-68-40-2-90 4-104 68Z" fill="#4B4946"/></svg>`;
-  return { projects: { clinic, tokens, homes, travel, shop, ride }, screens: [define, research, design, build], portrait };
+  return { projects: { clinic, tokens, homes, travel, shop, ride }, screens: { empathize: research, define, ideate, design, build }, portrait };
 })();

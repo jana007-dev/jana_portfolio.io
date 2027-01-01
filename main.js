@@ -4,27 +4,34 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Render content from data.js ---------- */
-document.title = `${SITE.name}, ${SITE.role}`;
+document.title = `${SITE.name}, ${SITE.roles[0]}`;
 $$("[data-text]").forEach(el => (el.textContent = SITE[el.dataset.text]));
 $(".hero-name").innerHTML = `I'm ${SITE.name}`.split(" ").map((w, i) => `<span class="mask"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
-$(".hero-role").textContent = `${SITE.role} & ${SITE.secondRole}`;
+$(".hero-role").textContent = new Intl.ListFormat("en-GB").format(SITE.roles);
+const factList = facts => facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+$("#hero-facts").innerHTML = factList(SITE.facts);
 
 const picture = (image, fallback, alt) => (image ? `<img src="${esc(image)}" alt="${esc(alt)}">` : fallback);
 const listItem = name => `<li><button type="button">${esc(name)}</button></li>`;
 
 $("#project-list").innerHTML = SITE.projects.map(p => listItem(p.name)).join("");
-$("#preview").innerHTML = SITE.projects.map(p => `<div>${picture(p.image, MOCKS.projects[p.mock] || MOCKS.projects.clinic, p.name)}${p.image ? "" : `<span class="sample">Sample image</span>`}</div>`).join("");
+const shot = p => picture(p.image, MOCKS.projects[p.mock] || MOCKS.projects.clinic, p.name) + (p.image ? "" : `<span class="sample">Sample image</span>`);
+$("#preview").innerHTML = SITE.projects.map(p => `<div>${shot(p)}</div>`).join("");
 
 $("#step-list").innerHTML = SITE.process.map(s => listItem(s.title)).join("");
 $("#step-stage").innerHTML = SITE.process.map(s => `<div class="step"><h3>${esc(s.title)}</h3><strong>${esc(s.summary)}</strong><p>${esc(s.text)}</p></div>`).join("");
-$("#screens").innerHTML = SITE.process.map((s, i) => `<div>${picture(s.image, MOCKS.screens[i % MOCKS.screens.length], s.title)}</div>`).join("");
+$("#screens").innerHTML = SITE.process.map(s => `<div>${picture(s.image, MOCKS.screens[s.screen] || MOCKS.screens.design, s.title)}</div>`).join("");
 
 const A = SITE.about;
 $("#about-title").textContent = A.title;
 $("#about-sub").textContent = A.subtitle;
 $("#badge").textContent = A.badge;
 $("#photo").innerHTML = picture(A.photo, MOCKS.portrait, SITE.name);
-$("#bio").innerHTML = A.paragraphs.map(p => `<p>${esc(p)}</p>`).join("");
+const findProject = name => SITE.projects.find(p => p.name === name);
+$("#path").innerHTML = A.stops.map(s => `<li class="stop"><div class="year reveal" aria-hidden="true">${esc(s.year)}</div><i class="dot"></i>
+  <div class="stop-text reveal"><span>${esc(s.when)}</span><h3>${esc(s.title)}</h3><span>${esc(s.where)}</span><p>${esc(s.text)}</p>
+  ${s.work.length ? `<ul class="pills">${s.work.map(w => `<li>${findProject(w) ? `<button type="button" aria-haspopup="dialog">${esc(w)}</button>` : esc(w)}</li>`).join("")}</ul>` : ""}</div></li>`).join("");
+$$("#path button").forEach(b => (b.onclick = () => openProject(findProject(b.textContent))));
 $("#cv").href = A.cvUrl;
 
 /* Icons come from the simple-icons CDN, then a mirror (black only), then a text tile. */
@@ -76,16 +83,51 @@ addEventListener("keydown", e => e.key === "Escape" && setMenu(false));
 const mark = (els, n) => els.forEach((el, i) => { el.classList.toggle("on", i === n); el.classList.toggle("past", i < n); });
 const press = (list, n) => $$("button", list).forEach((b, i) => b.setAttribute("aria-pressed", i === n));
 const projectItems = $$("#project-list li"), previews = [...$("#preview").children];
+let projectNow = 0;
 function showProject(n) {
+  projectNow = n;
   const p = SITE.projects[n];
   mark(projectItems, n); mark(previews, n); press($("#project-list"), n);
   $("#p-name").textContent = p.name;
   $("#p-cap").textContent = p.caption;
-  $("#p-link").href = p.url;
-  $("#p-link").setAttribute("aria-label", `View ${p.name}`);
+  $("#p-view").setAttribute("aria-label", `View ${p.name}`);
 }
 projectItems.forEach((li, i) => ["mouseenter", "focusin", "click"].forEach(ev => li.addEventListener(ev, () => showProject(i))));
 showProject(0);
+
+/* ---------- Project details: View opens them over the page ---------- */
+const dialog = $("#project");
+function openProject(p) {
+  const tabs = p.parts.length > 1;
+  $("#d-name").textContent = p.name;
+  $("#d-body").innerHTML = `<div class="d-top"><div class="d-shot">${shot(p)}</div>
+      <div><p class="d-about">${esc(p.about)}</p><dl class="facts d-facts">${factList(p.facts)}</dl>
+      ${p.link ? `<a class="btn btn-sm" href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.label)}</a>` : ""}</div></div>
+    <h3>${esc(p.partsTitle)}</h3>
+    ${tabs ? `<div class="d-tabs" role="tablist" aria-label="${esc(p.partsTitle)}">${p.parts.map((g, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="part-${i}">${esc(g.name)}</button>`).join("")}</div>` : ""}
+    <div class="d-parts">${p.parts.map((g, i) => `<div class="d-part"${tabs ? ` id="part-${i}" role="tabpanel" aria-labelledby="tab-${i}"` : ""}>${g.text ? `<p>${esc(g.text)}</p>` : ""}
+      <ul>${g.items.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div>`).join("")}</div>`;
+  const buttons = $$("[role=tab]", dialog), parts = $$(".d-part", dialog);
+  const pick = n => {
+    parts.forEach((el, i) => el.classList.toggle("on", i === n));
+    buttons.forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; });
+  };
+  buttons.forEach((b, i) => {
+    b.onclick = () => pick(i);
+    b.onkeydown = e => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key];
+      if (to === undefined) return;
+      const n = (to + buttons.length) % buttons.length;
+      pick(n); buttons[n].focus();
+    };
+  });
+  pick(0);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+$("#p-view").onclick = $("#preview").onclick = () => openProject(SITE.projects[projectNow]);
+$("#d-close").onclick = () => dialog.close();
+dialog.addEventListener("click", e => e.target === dialog && dialog.close()); // a click outside the sheet
 
 /* ---------- Process: scroll or click changes the step ---------- */
 const processEl = $("#process"), pin = $(".pin");
@@ -152,6 +194,7 @@ new IntersectionObserver(([e]) => giant.classList.toggle("in", e.isIntersecting)
    scrolling fast, so the curve keeps morphing. */
 const river = $("#river canvas"), ink = river.getContext("2d");
 let canvasH = 0, lineW = 8, lineColor = "", procTop = 0, procRoom = 1;
+const stops = $$(".stop"); let firstStop = 0; // index of the first stop among the waypoints
 let points = [], reach = [], lengths = [], pageH = 0, heroPart = 0;
 
 // offset* ignores transforms, so reveal animations don't disturb the path
@@ -165,15 +208,16 @@ function box(el) {
 function buildPoints() {
   const W = document.documentElement.clientWidth, small = W <= 900;
   const p = [], add = (x, y, sway = 10) => p.push([x, y, sway]);
-  const hero = box($(".hero")), card = box($("#preview")), foot = box($(".preview-foot"));
-  const proc = box(processEl), lap = box($("#laptop")), about = box($(".about-frame"));
+  const hero = box($(".hero")), pic = box($(".hero .photo")), card = box($("#preview")), foot = box($(".preview-foot"));
+  const proc = box(processEl), lap = box($("#laptop")), about = box($("#path")), head = box($("#about-title")), end = box($(".about-end"));
   const tool = box($("#featured")), con = box($("#contact")), chat = box($("#chat")), grid = box($(".contact-grid")), name = box(giant);
   const m = card.r > 0 ? W - card.r : 24;        // side margin
   const out = small ? Math.min(40, m * .4) : Math.min(58, m * .55);             // how far the line sits outside a card
   const H = hero.h;
 
-  // Hero: sweep across the bottom
-  add(-60, H * .70); add(W * .13, H * .82); add(W * .36, H * .88); add(W * .62, H * .78); add(W * .85, H * .80);
+  // Hero: sweep across the bottom and behind the photo
+  if (small) { add(-60, pic.y + pic.h * .3); add(pic.cx, pic.y + pic.h * .8); add(pic.r + 26, pic.y + pic.h * .66); add(pic.r + (W - pic.r) * .62, pic.y + pic.h * .3); add(W - m * .35, pic.b + 30); }
+  else { add(-60, H * .80); add(W * .13, H * .90); add(W * .36, H * .93); add(pic.x + 40, pic.y + pic.h * .8); add(pic.r + out * .7, pic.y + pic.h * .55); }
   // Work: down the right edge, behind the card, out to its left
   add(W - m * .4, H * .97); add(card.r - card.w * .12, card.y + card.h * .22); add(card.cx, card.y + card.h * .6);
   add(card.x + 20, card.y + card.h * .8);
@@ -186,16 +230,21 @@ function buildPoints() {
   } else {
     if (small) add(W + 30, foot.b + 150), add(W + 40, lap.y - 130); // stay clear of the text
     add(lap.r + out * .4, lap.y - 20); add(lap.cx, lap.cy); add(lap.x + lap.w * .2, lap.b + 40); }
-  // About: one full turn around the section as a rounded frame
-  const fy = small ? 34 : 60, l = about.x - out, r = about.r + out, t = about.y - fy, b = about.b + fy, c = small ? 46 : 100, s = small ? 2 : 5;
-  add(W * .5, t - 90); add(W * .15, t - 82); add(-70, t - 40);
-  add(l + c, t, s); add((l + r) / 2, t, s); add(r - c, t, s); add(r, t + c, s); add(r, (t + b) / 2, s); add(r, b - c, s);
-  add(r - c, b, s); add((l + r) / 2, b, s); add(l + c, b, s); add(l, b - c, s); add(l, (t + b) / 2, s); add(l, t + c, s);
-  add(l - 14, t - 10, s); add(-90, t - 60);
-  // Tools: back in from the left, then around the featured card
-  add(-130, (t + b) / 2); add(-60, b + 40); add(W * .3, b + 82);
-  if (small) add(W * .7, b + 60), add(W + 40, b + 130), add(W + 40, tool.y - 110);
-  else add(W * .55, b + 100);
+  // Journey: through the dot of every stop, bending between them
+  if (small) add(11, head.y - 90, 2), add(11, head.y + 70, 2);
+  else add(W * .7, head.y - 70), add(W * .66, head.y + 60);
+  firstStop = p.length + 1;
+  stops.forEach((el, i) => {
+    const dot = box($(".dot", el)), side = i % 2 ? 1 : -1;
+    const y0 = i ? box($(".dot", stops[i - 1])).cy : dot.cy - 120;
+    add(dot.cx + side * (small ? 9 : 64), (y0 + dot.cy) / 2, small ? 2 : 6);
+    add(dot.cx, dot.cy, 0);
+  });
+  const b = end.b;
+  // Tools: out to the left, then around the featured card
+  add(small ? 11 : about.cx - 70, end.y - 20, 2); add(small ? 8 : about.cx - 150, b + 20, 3); add(W * .34, b + 84);
+  if (small) add(W * .7, b + 66), add(W + 40, b + 130), add(W + 40, tool.y - 110);
+  else add(W * .55, b + 104);
   add(tool.cx, tool.y - 46); add(tool.r + out * .8, tool.y + tool.h * .3); add(tool.r + out * .7, tool.y + tool.h * .75);
   add(tool.cx, tool.b + 46); add(tool.x - 60, tool.b + 62);
   // Contact: turn back and frame the chat
@@ -330,8 +379,10 @@ function frame(now) {
 
   const time = now / 1000, amp = calm ? 0 : 1 + energy * 1.6;
   const moved = points.map(([x, y, s], i) => [x + Math.sin(time * .8 + i * 1.7) * s * amp, y + Math.cos(time * .65 + i * 2.1) * s * .7 * amp]);
-  paint(segments(moved), toSegment(drawn));
-
+  const end = toSegment(drawn);
+  paint(segments(moved), end);
+  // A stop lights up when the line reaches its dot (waypoints alternate: bend, dot)
+  stops.forEach((el, i) => el.classList.toggle("on", end >= firstStop + i * 2 - .03));
   if (pinned) {
     const k = (scrollY - procTop) / procRoom;
     showStep(Math.max(0, Math.min(steps.length - 1, Math.floor(k * steps.length))));
