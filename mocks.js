@@ -76,3 +76,44 @@ const MOCKS = (() => {
   const portrait = `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Placeholder portrait"><path d="M36 500c4-104 62-150 122-164v-50h84v50c60 14 118 60 122 164Z" fill="#6F6C68"/><path d="M158 306c26 26 58 26 84 0v36c-24 30-60 30-84 0Z" fill="#85817C"/><ellipse cx="200" cy="212" rx="76" ry="94" fill="#A39F99"/><path d="M118 214c-12-84 28-124 84-124s94 42 80 124c-8-44-26-66-60-68-40-2-90 4-104 68Z" fill="#4B4946"/></svg>`;
   return { projects: { clinic, tokens, homes, travel, shop, ride }, screens: { empathize: research, define, ideate, design, build }, portrait };
 })();
+
+/* My tech journey: four small scenes. `pop`, `grow`, `wide`, `draw`, `fly` and `gone` are animated in styles.css; --d is the delay. */
+{
+  const O = "#FF5A1F", K = "#141414", G = "#E9E1D4", P = "#FFE3D8", GR = "#1FA855";
+  const bar = (x, y, w, c = G, d = 0, h = 10) => `<rect class="wide" style="--d:${d}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${c}"/>`;
+  const flat = (x, y, w, c = G, h = 8) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${c}"/>`;
+  const word = (x, y, s, c = K, size = 17, a = "middle") => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,sans-serif" font-size="${size}" font-weight="600" fill="${c}">${s}</text>`;
+  const house = (x, y, c) => `<path d="M${x} ${y + 12}l14-12 14 12v16h-28z" fill="${c}"/>`;
+  const wrap = (label, body) => `<svg viewBox="0 0 400 290" role="img" aria-label="${label}">${body}</svg>`;
+  MOCKS.journey = {
+    // Half code, half business
+    study: wrap("Half code, half business", `<rect width="200" height="290" fill="${K}"/>
+      ${word(28, 48, "Code", "#fff", 19, "start")}${word(228, 48, "Business", K, 19, "start")}
+      ${[[28, 82, 74, O], [46, 108, 112, "#7A7A7A"], [46, 134, 64, GR], [64, 160, 92, "#7A7A7A"], [46, 186, 84, O], [28, 212, 54, "#7A7A7A"]].map(([x, y, w, c], i) => bar(x, y, w, c, .1 + i * .12)).join("")}
+      ${[46, 74, 98, 132].map((h, i) => `<rect class="grow" style="--d:${.3 + i * .14}s" x="${230 + i * 36}" y="${236 - h}" width="24" height="${h}" rx="5" fill="${i === 3 ? O : G}"/>`).join("")}
+      <path class="draw" style="--d:.8s" pathLength="1" d="M236 166l38-26 36-22 44-40" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="pop" style="--d:1s"><circle cx="200" cy="145" r="25" fill="#fff"/><path d="M200 134v22M189 145h22" stroke="${K}" stroke-width="5" stroke-linecap="round"/></g>`),
+    // Code steps aside, a designed screen takes its place
+    switch: wrap("Code turning into a designed screen", `<g class="gone"><text x="200" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="96" font-weight="600" letter-spacing="-6" fill="${K}">&lt;/&gt;</text></g>
+      <g class="pop" style="--d:.35s"><rect x="128" y="46" width="160" height="200" rx="16" fill="${P}"/></g>
+      <g class="pop" style="--d:.55s"><rect x="144" y="62" width="128" height="76" rx="10" fill="${O}"/><circle cx="244" cy="84" r="10" fill="#fff"/><path d="M144 126l34-30 26 22 18-14 50 24c0 6-4 10-10 10H154c-6 0-10-4-10-12z" fill="${K}"/></g>
+      ${bar(144, 154, 96, K, .75, 11)}${bar(144, 174, 124, "#F3B9A2", .85, 8)}
+      <g class="pop" style="--d:1s"><rect x="144" y="198" width="78" height="30" rx="15" fill="${K}"/>${flat(162, 209, 42, "#fff")}</g>
+      <rect class="draw" style="--d:1.100s" pathLength="1" x="118" y="36" width="180" height="220" fill="none" stroke="${O}" stroke-width="2.500"/>
+      ${[[118, 36], [298, 36], [118, 256], [298, 256]].map(([x, y]) => `<rect class="pop" style="--d:1.500s" x="${x - 5}" y="${y - 5}" width="10" height="10" fill="#fff" stroke="${O}" stroke-width="2.500"/>`).join("")}
+      <g class="fly" style="--d:1.200s"><path d="M228 218l9 30 7-12 14-3z" fill="${O}" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><rect x="250" y="240" width="58" height="26" rx="8" fill="${O}"/>${word(279, 258, "Jana", "#141414", 15)}</g>`),
+    // One product on three platforms
+    first: wrap("One product as a website, a dashboard and an app", `<g class="pop" style="--d:.1s"><rect x="24" y="48" width="190" height="136" rx="12" fill="${P}"/><path d="M24 60a12 12 0 0 1 12-12h166a12 12 0 0 1 12 12v8H24z" fill="${K}"/><circle cx="38" cy="58" r="3" fill="${O}"/>${house(44, 92, O)}${house(104, 92, K)}${house(164, 92, O)}${flat(40, 134, 36, "#F3B9A2")}${flat(100, 134, 36, "#F3B9A2")}${flat(160, 134, 36, "#F3B9A2")}${flat(40, 156, 96, K)}</g>
+      <g class="pop" style="--d:.45s"><rect x="160" y="96" width="156" height="126" rx="12" fill="${K}" stroke="#fff" stroke-width="5"/>${[34, 52, 42, 70].map((h, i) => `<rect class="grow" style="--d:${.75 + i * .1}s" x="${206 + i * 24}" y="${202 - h}" width="15" height="${h}" rx="3" fill="${i === 3 ? O : "#6B6B6B"}"/>`).join("")}${[116, 134, 152].map((y, i) => flat(174, y, 18, i ? "#6B6B6B" : O)).join("")}${flat(206, 114, 50, "#fff")}</g>
+      <g class="pop" style="--d:.8s"><rect x="290" y="78" width="84" height="158" rx="16" fill="${O}" stroke="#fff" stroke-width="5"/><rect x="300" y="92" width="64" height="130" rx="8" fill="#fff"/>${house(318, 102, K)}${flat(308, 142, 48, K)}${flat(308, 156, 34)}<rect x="308" y="196" width="48" height="16" rx="8" fill="${GR}"/></g>
+      ${word(92, 268, "Website")}${word(228, 268, "Dashboard")}${word(332, 268, "App")}`),
+    // One design system behind three businesses
+    now: wrap("One design system connected to clinic, HR and transport", `${["M200 92C200 140 76 120 76 176", "M200 92V176", "M200 92C200 140 324 120 324 176"].map((d, i) => `<path class="draw" style="--d:${.35 + i * .2}s" pathLength="1" d="${d}" fill="none" stroke="${O}" stroke-width="4"/>`).join("")}
+      <g class="pop" style="--d:.1s"><rect x="112" y="30" width="176" height="68" rx="18" fill="${K}"/><circle cx="140" cy="64" r="9" fill="${O}"/><rect x="156" y="55" width="18" height="18" rx="4" fill="#fff"/>${word(184, 60, "Design", "#fff", 15, "start")}${word(184, 79, "system", "#fff", 15, "start")}</g>
+      ${[76, 200, 324].map((x, i) => `<g class="pop" style="--d:${.75 + i * .2}s"><rect x="${x - 44}" y="164" width="88" height="76" rx="18" fill="${[P, "#DFF3E6", G][i]}"/>${[
+        `<path d="M${x} 184v36M${x - 18} 202h36" stroke="${O}" stroke-width="11" stroke-linecap="round"/>`,
+        `<g fill="${GR}"><circle cx="${x - 13}" cy="193" r="8"/><path d="M${x - 27} 221c0-20 28-20 28 0z"/></g><g fill="${K}"><circle cx="${x + 12}" cy="191" r="9"/><path d="M${x - 4} 222c0-23 32-23 32 0z"/></g>`,
+        `<path d="M${x - 27} 186h32v28h-32zM${x + 8} 194h11l9 10v10H${x + 8}z" fill="${K}"/><circle cx="${x - 14}" cy="216" r="6.500" fill="${O}"/><circle cx="${x + 15}" cy="216" r="6.500" fill="${O}"/>`][i]}</g>`).join("")}
+      ${word(76, 268, "Clinic")}${word(200, 268, "HR")}${word(324, 268, "Transport")}`),
+  };
+}

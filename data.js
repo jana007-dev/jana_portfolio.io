@@ -10,7 +10,7 @@ const SITE = {
   roles: ["UI/UX Designer", "Product Designer", "Business Analyst"], // the first one is used in the page title
 
   // First screen
-  intro: "I find out what a business needs, then design the web and mobile products that do the job. Right now I design software for clinics, HR teams and transport companies.",
+  intro: "I turn business problems into simple web and mobile products. Right now, that means clinics, HR and transport.",
   facts: [
     ["Experience", "1.7 years"],
     ["Products", "5 designed"],
@@ -31,7 +31,7 @@ const SITE = {
   projects: [
     {
       name: "Viyu", caption: "Business platform for clinics, HR and transport", image: "assets/viyu.png", mock: "clinic",
-      about: "Viyu is a B2B platform for running a business. It covers three domains, clinic, HRMS and transport, and each one has its own set of modules. I designed it from requirements gathering to the final UI.",
+      about: "One platform to run a clinic, an HR team or a transport company. I designed it from requirements to final UI.",
       facts: [["Company", "Muoooum Software"], ["My part", "Requirements, UX, UI, design system"], ["Type", "B2B web platform"]],
       partsTitle: "Three domains",
       parts: [
@@ -63,7 +63,7 @@ const SITE = {
     },
     {
       name: "INI", caption: "Clinic booking app with live token tracking", image: "assets/ini.png", mock: "tokens",
-      about: "INI is a healthcare app for booking clinic appointments. It connects to the clinic domain in Viyu, so patients can see how many tokens are ahead of them and leave home at the right time.",
+      about: "Book a clinic visit, see how many tokens are ahead, and leave home at the right time.",
       facts: [["Company", "Muoooum Software"], ["My part", "UX and UI design"], ["Type", "Mobile app"]],
       partsTitle: "What it does",
       parts: [{ items: [
@@ -77,7 +77,7 @@ const SITE = {
     },
     {
       name: "Nexlif", caption: "Real estate website, dashboard and app", image: "", mock: "homes",
-      about: "Nexlif is a real estate product on three platforms. I led the product design from start to finish, using one shared component library so all three stay consistent.",
+      about: "A real estate product on web, dashboard and mobile. One shared component library keeps all three consistent.",
       facts: [["Company", "Emayam Technology"], ["My part", "Led product design"], ["Type", "Web, dashboard and mobile"]],
       partsTitle: "Three platforms",
       parts: [{ items: [
@@ -89,7 +89,7 @@ const SITE = {
     },
     {
       name: "Vista Tours and Travels", caption: "Travel website, designed and developed", image: "assets/vista.jpg", mock: "travel",
-      about: "A responsive website for a travel company. I did the whole project, from the first requirements to the live site.",
+      about: "A website for a travel company. I did it all, from requirements to live site.",
       facts: [["Client", "Vista Tours and Travels"], ["My part", "Design and development"], ["Type", "Responsive website"]],
       partsTitle: "What I did",
       parts: [{ items: [
@@ -101,7 +101,7 @@ const SITE = {
     },
     {
       name: "Neem", caption: "Online store and seller dashboard", image: "assets/neem.png", mock: "shop",
-      about: "Neem is an online store with two sides: a storefront for shoppers and an admin dashboard for the seller.",
+      about: "An online store for shoppers, with a dashboard for the seller.",
       facts: [["My part", "UX and UI design"], ["Tools", "Figma, FigJam, AI tools"], ["Type", "E-commerce website"]],
       partsTitle: "Two sides",
       parts: [
@@ -121,7 +121,7 @@ const SITE = {
     },
     {
       name: "Bikeage", caption: "Trip planning app for groups", image: "assets/bikeage.png", mock: "ride",
-      about: "Bikeage helps a group plan and ride a trip together. I took it from research to a clickable prototype.",
+      about: "Plan and ride a trip as a group. I took it from research to a clickable prototype.",
       facts: [["My part", "Research, UX and UI design"], ["Tools", "Figma"], ["Type", "Mobile app"]],
       partsTitle: "What it does",
       parts: [{ items: [
@@ -134,34 +134,35 @@ const SITE = {
     },
   ],
 
-  processIntro: "Five stages, in the same order every time. Each one makes the next one easier.",
+  processIntro: "Five steps, in the same order every time.",
   // `screen` picks the laptop drawing: empathize | define | ideate | design | build. Set `image` to replace it.
   process: [
-    { title: "Empathize", summary: "Start with the people.", text: "I talk to users and stakeholders, then build personas and journey maps that show how people work today.", image: "", screen: "empathize" },
-    { title: "Define", summary: "Get the problem right.", text: "This is my business analyst side. I turn what I heard into clear requirements and one problem everyone agrees on.", image: "", screen: "define" },
-    { title: "Ideate", summary: "Many ideas, then one.", text: "I sketch different ways to solve it, map the user flows and compare them before choosing a direction.", image: "", screen: "ideate" },
-    { title: "Design", summary: "Design that feels obvious.", text: "Wireframes come first, then a clickable Figma prototype. Shared components keep every screen consistent.", image: "", screen: "design" },
-    { title: "Build", summary: "Built to ship, built to last.", text: "Developers get a design system with tokens and variants, so handoff stays clear. I can also build the front end myself.", image: "", screen: "build" },
+    { title: "Empathize", summary: "Start with the people.", text: "I talk to users and see how they work today.", image: "", screen: "empathize" },
+    { title: "Define", summary: "Get the problem right.", text: "My business analyst side: clear requirements, one clear problem.", image: "", screen: "define" },
+    { title: "Ideate", summary: "Many ideas, then one.", text: "I sketch, map the flow, compare and choose.", image: "", screen: "ideate" },
+    { title: "Design", summary: "Design that feels obvious.", text: "Wireframes first, then a clickable Figma prototype.", image: "", screen: "design" },
+    { title: "Build", summary: "Built to ship, built to last.", text: "A clear design system for developers. I can build the front end too.", image: "", screen: "build" },
   ],
 
   about: {
     title: "My tech journey",
-    subtitle: "How it all started.",
+    subtitle: "From code to design.",
     badge: "Based in Chennai, India",
     // The photo and badge are shown on the first screen
     photo: "assets/jana-portrait.webp", // a cut-out PNG on a transparent background looks best on the orange
-    // Oldest first. The orange line runs through these. Names in `work` that match a project open its details.
+    // Oldest first. The orange line runs through these. `scene` picks the small animation in mocks.js.
+    // Names in `work` that match a project open its details.
     stops: [
-      { year: "2020", when: "2020 to 2024", title: "Learned how software and business work", where: "B.Tech, Computer Science and Business Systems, Knowledge Institute of Technology, Salem", text: "Half code, half business. It is why I look at both sides of a product.", work: [] },
-      { year: "2024", when: "2024", title: "Turned to design", where: "Advanced Design and Technology, Buff Creative College", text: "A certification that took me from writing code to designing what people see and use.", work: [] },
-      { year: "2025", when: "June to October 2025", title: "First design job", where: "Junior UX/UI Designer, Emayam Technology, Chennai", text: "I led the product design of Nexlif across website, dashboard and mobile app, and designed two more products.", work: ["Nexlif", "Focult", "PairBirds"] },
-      { year: "Now", when: "Since October 2025", title: "Designing for clinics, HR and transport", where: "Junior UX/UI Designer, Muoooum Software, Chennai", text: "I design two products and look after the Figma design system they share. I also work as a business analyst.", work: ["Viyu", "INI"] },
+      { year: "2020", title: "Learned code and business", where: "B.Tech, Knowledge Institute of Technology", scene: "study", work: [] },
+      { year: "2024", title: "Moved to design", where: "Design course, Buff Creative College", scene: "switch", work: [] },
+      { year: "2025", title: "Got my first design job", where: "Emayam Technology", scene: "first", work: ["Nexlif", "Focult", "PairBirds"] },
+      { year: "Now", title: "Designing and analysing", where: "Designer and business analyst, Muoooum Software", scene: "now", work: ["Viyu", "INI"] },
     ],
     logos: ["Figma", "FigJam", "Photoshop", "Illustrator", "Claude", "Gemini"], // names from `tools` below
     cvUrl: "assets/Jana_R_Resume.pdf",
   },
 
-  toolsIntro: "What I reach for, from first idea to final handoff.",
+  toolsIntro: "From first idea to final handoff.",
   featuredTool: "Figma",
   tools: [
     { category: "AI", items: [
@@ -187,7 +188,7 @@ const SITE = {
   contact: {
     line1: "Bring the problem.",
     line2: "I'll bring the product.",
-    text: "Tell me what is not working. A few sentences is enough to get started.",
+    text: "Tell me what is not working. A few lines is enough.",
     chat: [
       { from: "them", text: "Hi! We have an idea, but no product yet." },
       { from: "me", text: "Good place to start. Who is it for?" },

@@ -28,8 +28,8 @@ $("#about-sub").textContent = A.subtitle;
 $("#badge").textContent = A.badge;
 $("#photo").innerHTML = picture(A.photo, MOCKS.portrait, SITE.name);
 const findProject = name => SITE.projects.find(p => p.name === name);
-$("#path").innerHTML = A.stops.map(s => `<li class="stop"><div class="year reveal" aria-hidden="true">${esc(s.year)}</div><i class="dot"></i>
-  <div class="stop-text reveal"><span>${esc(s.when)}</span><h3>${esc(s.title)}</h3><span>${esc(s.where)}</span><p>${esc(s.text)}</p>
+$("#path").innerHTML = A.stops.map(s => `<li class="stop"><div class="scene reveal">${MOCKS.journey[s.scene] || ""}</div><i class="dot"></i>
+  <div class="stop-text reveal"><span class="year">${esc(s.year)}</span><h3>${esc(s.title)}</h3><p>${esc(s.where)}</p>
   ${s.work.length ? `<ul class="pills">${s.work.map(w => `<li>${findProject(w) ? `<button type="button" aria-haspopup="dialog">${esc(w)}</button>` : esc(w)}</li>`).join("")}</ul>` : ""}</div></li>`).join("");
 $$("#path button").forEach(b => (b.onclick = () => openProject(findProject(b.textContent))));
 $("#cv").href = A.cvUrl;
@@ -324,9 +324,9 @@ function toSegment(part) {
 
 function layout() {
   pinned = isPinned();
-  // Fit the giant name to the full page width
+  // Fit the giant name between the page margins
   const fs = parseFloat(getComputedStyle(giant).fontSize);
-  const fit = .985 * fs * document.documentElement.clientWidth / giantText.getBoundingClientRect().width;
+  const fit = .985 * fs * giant.clientWidth / giantText.getBoundingClientRect().width;
   // Ignore sub-pixel differences: each resize triggers another layout, which would never settle
   if (Math.abs(fit - fs) > .5) giant.style.fontSize = `${fit}px`;
   pageH = document.documentElement.scrollHeight;
